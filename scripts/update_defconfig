@@ -15,24 +15,18 @@ export KERNEL_CFG
 export OUT_DIR
 
 # Set compiler PATH
-CLANG=~/evo/prebuilts/clang/host/linux-x86/clang-r563880c/bin/
+CLANG=~/lineageos/prebuilts/clang/host/linux-x86/clang-r596125/bin/
 export PATH=$CLANG:$PATH
 export ARCH=arm64
 export CLANG_TRIPLE="aarch64-linux-gnu-"
-export CROSS_COMPILE="aarch64-linux-android-"
-export CROSS_COMPILE_ARM32="arm-linux-androideabi-"
 
 BUILD="make O=$OUT_DIR \
-CC=clang \
-LD=ld.lld \
-AS=llvm-as \
-AR=llvm-ar \
-NM=llvm-nm \
-OBJCOPY=llvm-objcopy \
-OBJDUMP=llvm-objdump \
-STRIP=llvm-strip \
+TARGET_BOARD_PLATFORM=kona \
 LLVM=1 \
 LLVM_IAS=1 \
+ARCH=arm64 \
+CC=clang \
+LD=ld.lld \
 -j$(nproc --all)
 "
 export BUILD
@@ -40,16 +34,13 @@ export BUILD
 cd "$KERNEL_TOP" || exit
 
 # These values must be changed for forks!
-KERNEL_DEFCONFIG_URL="https://github.com/PocoF3Releases/kernel_xiaomi_sm8250"
+KERNEL_DEFCONFIG_URL="https://github.com/TheDoctor12/kernel_xiaomi_sm8250"
 KERNEL_DEFCONFIG_HEAD=$(git -C ${KERNEL_CFG} rev-parse HEAD)
 
 SOC="kona"
 if [ -n  "$*" ]; then
   case "$1" in
     alioth)
-      DEVICE=$1;
-    ;;
-    apollo)
       DEVICE=$1;
     ;;
     cas)
@@ -134,15 +125,12 @@ HEAD of the project used to prepare this commit:
 ${KERNEL_DEFCONFIG_URL}/tree/${KERNEL_DEFCONFIG_HEAD}
 EOM
 
-  DEVICES="alioth apollo cas cmi dagu elish enuma lmi munch umi thyme psyche"
+  DEVICES="alioth cas cmi dagu elish enuma lmi munch umi thyme psyche"
 
   for device in $DEVICES; do \
 
     case $device in
       alioth)
-        DEVICE=$device;
-      ;;
-      apollo)
         DEVICE=$device;
       ;;
       cas)
